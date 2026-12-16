@@ -40,6 +40,7 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 | Absolute humidity | 0.9383 | 1.2722 |
 
 Each variable was split into thirds of the discovery data, so these cut points are the 33rd and 67th percentiles. For example, a CO reading below 1.4 mg/m³ is labeled CO=Low, 1.4 up to 2.5 is CO=Medium, and 2.5 or more is CO=High. These labels are relative to this dataset, not health thresholds, and the same cut points were reused unchanged on the later validation period.
+
 ### Data Visualization
 
 <img width="1389" height="590" alt="image" src="https://github.com/user-attachments/assets/c5b87f6e-139c-4d37-bad5-339603980211" />
@@ -143,7 +144,7 @@ To check that a statistical tertile is not the same as a health level, we also t
 
 ## Conclusions
 
-Sensor responses showed the strongest associations with high CO and NO₂, and most of those rules (94 of 129) kept meeting our criteria later. Atmospheric conditions showed interpretable associations with high NO₂, but most of those rules did not hold in the later period. Adding weather to a sensor rule modestly improved confidence in discovery. The results also show how much the outcome depends on choices made along the way, including the cleaning method, the category definitions, and the features offered to the miner. Changes in outcome prevalence and seasonality made confidence and lift harder to read in the later period.
+Sensor responses showed the strongest associations with high CO and NO₂, and most of those rules (94 of 129) kept meeting our criteria later. Atmospheric conditions showed interpretable associations with high NO₂, but most of those rules did not hold in the later period. Adding weather to a sensor rule modestly improved confidence in discovery, but the gain did not hold in the later period. The results also show how much the outcome depends on choices made along the way, including the cleaning method, the category definitions, and the features offered to the miner. Changes in outcome prevalence and seasonality made confidence and lift harder to read in the later period.
 
 ### Limitations
 
@@ -157,7 +158,7 @@ Sensor responses showed the strongest associations with high CO and NO₂, and m
 
 ### Next Steps
 
-We would try binning with domain-informed cut points across more pollutants to see which rules survive. We would also add time of day as an item, since the hourly plots show clear morning and evening peaks that the current rules do not use. A record spanning multiple full years.
+We would try binning with domain-informed cut points across more pollutants to see which rules survive. We would also add time of day as an item, since the hourly plots show clear morning and evening peaks that the current rules do not use. A record spanning multiple full years would let the validation period cover the same seasons as discovery.
 
 ### Other Potential Studies
 
@@ -184,6 +185,7 @@ We recommend running this locally in Jupyter Notebook or JupyterLab (Google Cola
 7. **Build rules:** Compute support, confidence, and lift, then filter for RQ1 and RQ2.
 8. **Validate:** Re-score the discovery rules on the later period with the fixed cut points.
 9. **Sensitivity checks:** Run the support, quartile, S2, and WHO-threshold checks.
+    
 ## Overview of Files in Repository
 
 - [`DATA3421_FinalProject (1).ipynb`](DATA3421_FinalProject%20%281%29.ipynb): The primary notebook containing the full pipeline, from loading and cleaning through itemset mining, rule evaluation, validation, and sensitivity checks. Running it also creates `tables/` (CSV outputs) and `figures/` (PNG charts) folders.
