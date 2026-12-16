@@ -1,7 +1,7 @@
 <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/3fe5bb14-484b-47a2-a3cc-112ca9d52981" />
 
 # DATA3421-AirQuality-AssociationRuleMining
-This repository contains an overview of our methodology, findings, and results from an Air Quality analysis project. It includes project code, presentation slides, and the final report, exploring air pollution patterns using Apriori and FP-Growth association rule mining. This project uses association rule mining (Apriori and FP-Growth) on the UCI Air Quality dataset to find combinations of weather conditions and chemical sensor responses that occur alongside high carbon monoxide (CO) and nitrogen dioxide (NO₂), and checks whether those patterns still hold in a later time period. Dataset: https://archive.ics.uci.edu/dataset/360/air+quality
+This repository contains the methodology, code, and results of an air quality analysis project, along with presentation slides and final report. We use Apriori and FP-Growth association rule mining on the UCI Air Quality dataset to find combinations of weather conditions and chemical sensor responses that occur alongside high carbon monoxide (CO) and nitrogen dioxide (NO₂), and we check whether those patterns still hold in a later time period. Dataset: https://archive.ics.uci.edu/dataset/360/air+quality
 
 ## Overview
 
@@ -49,8 +49,7 @@ Missing readings were not evenly scattered. They appear in long blocks that over
 <img width="1189" height="788" alt="image" src="https://github.com/user-attachments/assets/dde9351b-4514-461c-bb2e-78a858e3d371" />
 
 
-CO, NOx, NO₂, and benzene all show a morning peak and a larger evening peak. These patterns fit daily changes in urban activity, but traffic or other causes cannot be established from this data alone.
-
+CO, NOx, NO₂, and benzene all show a morning peak and an evening peak, with the evening peak higher for CO, NO₂, and benzene. These patterns fit daily changes in urban activity, but traffic or other causes cannot be established from this data alone.
 <img width="1126" height="990" alt="image" src="https://github.com/user-attachments/assets/a5dca532-d611-428a-a295-75a98a7dfc58" />
 
 Several pollutants and sensors are strongly correlated (CO and benzene about 0.93, S2 and benzene about 0.98, CO and NOx about 0.80). S3 and NOx are negatively correlated (about −0.66), a reminder that a higher sensor response does not always mean a higher concentration of the gas in its label. The strong S2 and benzene link is why S2 was left out of the primary sensor rules.
