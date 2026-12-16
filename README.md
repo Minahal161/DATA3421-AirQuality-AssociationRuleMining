@@ -175,7 +175,7 @@ We recommend using Google Colab or a Jupyter Notebook environment. The following
 
 ### 2. Execution Steps
 
-1. **Download the data:** Get the Air Quality dataset from the UCI Machine Learning Repository and place it where the notebook loads it.
+1. **Download the data:** Download `air+quality.zip` from the [UCI repository](https://archive.ics.uci.edu/dataset/360/air+quality) and place it in the same folder as the notebook. You don't need to unzip it, since the notebook reads `AirQualityUCI.csv` directly from the zip.
 2. **Load and clean:** Read the CSV with a semicolon separator and comma decimals, drop empty rows and columns, build the timestamp, and convert `-200` to `NaN`.
 3. **Explore:** Run the missingness, distribution, correlation, and hourly-pattern cells.
 4. **Complete cases and split:** Drop NMHC, keep complete cases (6,941 rows), and split chronologically 70/30.
