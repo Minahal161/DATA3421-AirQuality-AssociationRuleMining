@@ -44,7 +44,7 @@ Each variable was split into thirds of the discovery data, so these cut points a
 
 <img width="1389" height="590" alt="image" src="https://github.com/user-attachments/assets/c5b87f6e-139c-4d37-bad5-339603980211" />
 
-Missing readings were not scattered randomly. They appear in long blocks that overlap across variables, which is why simple interpolation was a poor choice.
+Missing readings were not evenly scattered. They appear in long blocks that overlap across variables, which is why simple interpolation was a poor choice.
 
 <img width="1189" height="788" alt="image" src="https://github.com/user-attachments/assets/dde9351b-4514-461c-bb2e-78a858e3d371" />
 
