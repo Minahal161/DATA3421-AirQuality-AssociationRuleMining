@@ -50,6 +50,7 @@ Missing readings were not evenly scattered. They appear in long blocks that over
 
 
 CO, NOx, NO₂, and benzene all show a morning peak and an evening peak, with the evening peak higher for CO, NO₂, and benzene. These patterns fit daily changes in urban activity, but traffic or other causes cannot be established from this data alone.
+
 <img width="1126" height="990" alt="image" src="https://github.com/user-attachments/assets/a5dca532-d611-428a-a295-75a98a7dfc58" />
 
 Several pollutants and sensors are strongly correlated (CO and benzene about 0.93, S2 and benzene about 0.98, CO and NOx about 0.80). S3 and NOx are negatively correlated (about −0.66), a reminder that a higher sensor response does not always mean a higher concentration of the gas in its label. The strong S2 and benzene link is why S2 was left out of the primary sensor rules.
@@ -142,21 +143,21 @@ To check that a statistical tertile is not the same as a health level, we also t
 
 ## Conclusions
 
-Sensor responses showed the strongest associations with high CO and NO₂, and most of those rules (94 of 129) kept meeting our criteria later. Atmospheric conditions showed interpretable associations with high NO₂, but most of those rules did not hold in the later period. Adding weather to a sensor rule helped in discovery but not consistently afterward. The results also show how much the outcome depends on choices made along the way, including the cleaning method, the category definitions, and the features offered to the miner. Changes in outcome prevalence and seasonality made confidence and lift harder to read in the later period.
+Sensor responses showed the strongest associations with high CO and NO₂, and most of those rules (94 of 129) kept meeting our criteria later. Atmospheric conditions showed interpretable associations with high NO₂, but most of those rules did not hold in the later period. Adding weather to a sensor rule modestly improved confidence in discovery. The results also show how much the outcome depends on choices made along the way, including the cleaning method, the category definitions, and the features offered to the miner. Changes in outcome prevalence and seasonality made confidence and lift harder to read in the later period.
 
 ### Limitations
 
 - Missing data was uneven across hours and months. Complete-case selection may under-represent some periods (for example, only 25 of 390 original 03:00 observations were kept).
 - The discovery and validation periods cover different seasons, so a rule that changes may reflect seasonality instead of a changed relationship.
 - Sensors and weather variables are correlated with each other, so a strong co-occurrence is not an independent effect.
-- Single monitoring location and a single year.
+- Single monitoring location and a single period of about 13 months.
 - Rule metrics describe co-occurrence. They are not causal effects, significance tests, or forecasting accuracy, and many candidate rules were screened.
 
 ## Future Work
 
 ### Next Steps
 
-We would try binning with domain-informed cut points across more pollutants to see which rules survive. We would also add time of day as an item, since the hourly plots show clear morning and evening peaks that the current rules do not use. A longer data record covering more than one full year would let validation cover the same seasons as discovery.
+We would try binning with domain-informed cut points across more pollutants to see which rules survive. We would also add time of day as an item, since the hourly plots show clear morning and evening peaks that the current rules do not use. A record spanning multiple full years.
 
 ### Other Potential Studies
 
@@ -166,7 +167,7 @@ Rules from this project could be tested as simple features in a predictive model
 
 ### 1. Environment and Resources
 
-We recommend using Google Colab or a Jupyter Notebook environment. The following Python libraries are required:
+We recommend running this locally in Jupyter Notebook or JupyterLab (Google Colab also works if you upload air+quality.zip to the session first). The following Python libraries are required:
 
 - `pandas` and `numpy` for data handling
 - `matplotlib` and `seaborn` for visualizations
