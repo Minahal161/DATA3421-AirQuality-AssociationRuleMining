@@ -1,7 +1,7 @@
 <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/3fe5bb14-484b-47a2-a3cc-112ca9d52981" />
+
 # DATA3421-AirQuality-AssociationRuleMining
 This repository contains an overview of our methodology, findings, and results from an Air Quality analysis project. It includes project code, presentation slides, and the final report, exploring air pollution patterns using Apriori and FP-Growth association rule mining.
-# Association-Rule-Mining-Air-Quality
 
 ## Association Rule Mining of Air Quality Data
 
@@ -25,15 +25,15 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 - **Size:** 9,471 rows and 17 columns originally. After removing 114 completely empty rows and 2 empty columns, 9,357 hourly observations and 15 columns remained, covering March 10, 2004 to April 4, 2005.
 - **Attributes:** Reference measurements for CO, NOx, NO₂, benzene, and NMHC; five metal-oxide sensor responses (S1 to S5); and temperature (T), relative humidity (RH), and absolute humidity (AH). Date and time were combined into one timestamp.
 - **Outcomes:** High CO and high NO₂. "High" is a relative category (the top third of the discovery data), not a health threshold.
-- **Instances (Split):** After cleaning, 6,941 complete observations were split **chronologically**, 70% discovery (4,858 hours, March 10 to December 21, 2004) and 30% later validation (2,083 hours, December 21, 2004 to April 4, 2005).
+- **Instances (Split):** After cleaning, 6,941 complete observations were split chronologically, 70% discovery (4,858 hours, March 10 to December 21, 2004) and 30% later validation (2,083 hours, December 21, 2004 to April 4, 2005).
 
 ### Preprocessing / Data Clean Up
 
 - The dataset uses `-200` to mark missing values. We replaced it with `NaN`, which revealed 16,701 missing measurement cells.
-- The NMHC reference column was **excluded** because 90.23% of it was missing.
+- The NMHC reference column was excluded because 90.23% of it was missing.
 - Missing values were not interpolated. The gaps were long (up to 173 hours for CO, NOx, and NO₂), so interpolation would have filled days with invented values. Instead, we used **complete-case analysis**, which kept 74.18% of the hourly records.
-- High pollution readings were **kept** rather than removed as outliers, since unusually high values matter for the research question.
-- Continuous variables were converted to **Low / Medium / High** using tertile cut points (1/3 and 2/3 quantiles) fitted **only on discovery data** and then applied unchanged to validation. Each hour became a one-hot transaction with 33 item indicators (11 variables × 3 levels).
+- High pollution readings were kept rather than removed as outliers, since unusually high values matter for the research question.
+- Continuous variables were converted to Low / Medium / High using tertile cut points (1/3 and 2/3 quantiles) fitted only on discovery data and then applied unchanged to validation. Each hour became a one-hot transaction with 33 item indicators (11 variables × 3 levels).
 
 | Variable | Low / Medium cut | Medium / High cut |
 |---|---|---|
