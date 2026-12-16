@@ -76,12 +76,12 @@ Because high CO and high NO₂ each occur in about one-third of discovery hours,
 
 ## Mining and Rule Evaluation
 
-- Minimum itemset support of **2%** (at least 98 hours) with a maximum itemset length of 3.
-- Apriori and FP-Growth both found **3,174 frequent itemsets** with identical support values.
-- Rules were screened with support ≥ 2%, confidence ≥ 30%, and lift ≥ 1.10, leaving **4,822** directional rules before research-question filtering.
+- Minimum itemset support of 2% (at least 98 hours) with a maximum itemset length of 3.
+- Apriori and FP-Growth both found 3,174 frequent itemsets with identical support values.
+- Rules were screened with support ≥ 2%, confidence ≥ 30%, and lift ≥ 1.10, leaving 4,822 directional rules before research-question filtering.
 - Consequents were restricted to CO=High or NO₂=High, and contradictory categories of the same variable were not allowed in a rule.
-- **RQ1** used atmospheric antecedents only (T, RH, AH): **18 rules**.
-- **RQ2** required at least one primary sensor in the antecedent, with an optional atmospheric condition: **129 rules**.
+- **RQ1** used atmospheric antecedents only (T, RH, AH): 18 rules.
+- **RQ2** required at least one primary sensor in the antecedent, with an optional atmospheric condition: 129 rules.
 
 ## Results
 
@@ -89,8 +89,8 @@ Because high CO and high NO₂ each occur in about one-third of discovery hours,
 
 | Rule | Support | Confidence | Lift |
 |---|---|---|---|
-| `RH=Low → NO₂=High` | 15.0% | 45.1% | 1.325 |
-| `AH=Low + T=High → NO₂=High` | 2.4% | 50.9% | 1.496 |
+| RH=Low → NO₂=High | 15.0% | 45.1% | 1.325 |
+| AH=Low + T=High → NO₂=High | 2.4% | 50.9% | 1.496 |
 
 High NO₂ appeared in about 45 of every 100 low-humidity hours, compared with 34 of every 100 hours overall. The second rule has the highest lift but is much rarer. T, RH, and AH are physically related, so these are not independent causes.
 
@@ -98,7 +98,7 @@ High NO₂ appeared in about 45 of every 100 low-humidity hours, compared with 3
 
 | Rule | Support | Confidence | Lift |
 |---|---|---|---|
-| `S1=High + S3=Low → CO=High` | 23.0% | 93.5% | 2.650 |
+| S1=High + S3=Low → CO=High | 23.0% | 93.5% | 2.650 |
 
 **Did adding weather help?** We compared each sensor-plus-weather rule against its sensor-only parent.
 
@@ -123,7 +123,7 @@ We re-scored the discovery rules on the later period using the same fixed cut po
 
 ![Category prevalence shift](images/category_prevalence_shift.png)
 
-The mix of conditions changed a lot between periods. High NO₂ went from **34.0%** of hours in discovery to **70.1%** in validation under the same fixed cut points. For `RH=Low → NO₂=High`, confidence rose from 45.1% to about 77.7% while lift fell from 1.325 to about 1.108, because lift divides by how common the outcome already is. This is descriptive temporal consistency, not proof of prediction accuracy.
+The mix of conditions changed a lot between periods. High NO₂ went from 34.0% of hours in discovery to 70.1% in validation under the same fixed cut points. For RH=Low → NO₂=High, confidence rose from 45.1% to about 77.7% while lift fell from 1.325 to about 1.108, because lift divides by how common the outcome already is. This is descriptive temporal consistency, not proof of prediction accuracy.
 
 ### Robustness checks
 
