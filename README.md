@@ -183,12 +183,11 @@ We recommend using Google Colab or a Jupyter Notebook environment. The following
 7. **Build rules:** Compute support, confidence, and lift, then filter for RQ1 and RQ2.
 8. **Validate:** Re-score the discovery rules on the later period with the fixed cut points.
 9. **Sensitivity checks:** Run the support, quartile, S2, and WHO-threshold checks.
-
 ## Overview of Files in Repository
 
-- `DATA3421_FinalProject.ipynb`: The primary notebook containing the full pipeline, from loading and cleaning through itemset mining, rule evaluation, validation, and sensitivity checks.
-- `DATA3421_Final_Report.pdf`: The written report with full methodology and discussion.
-- `DATA_3421_Final_Project_Presentation.pdf`: The slide deck presented in class.
+- [`DATA3421_FinalProject (1).ipynb`](DATA3421_FinalProject%20%281%29.ipynb): The primary notebook containing the full pipeline, from loading and cleaning through itemset mining, rule evaluation, validation, and sensitivity checks. Running it also creates `tables/` (CSV outputs) and `figures/` (PNG charts) folders.
+- [`DATA3421_Final_Report.pdf`](DATA3421_Final_Report.pdf): The written report with full methodology and discussion.
+- [`DATA 3421 Final Project Presentation.pdf`](DATA%203421%20Final%20Project%20Presentation.pdf): The slide deck presented in class.
 - `README.md`: This file.
 
 ## Software Setup
