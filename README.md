@@ -38,6 +38,7 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 | Temperature (°C) | 16.8 | 24.0 |
 | Relative humidity (%) | 38.3 | 56.2 |
 | Absolute humidity | 0.9383 | 1.2722 |
+
 Each variable was split into thirds of the discovery data, so these cut points are the 33rd and 67th percentiles. For example, a CO reading below 1.4 mg/m³ is labeled CO=Low, 1.4 up to 2.5 is CO=Medium, and 2.5 or more is CO=High. These labels are relative to this dataset, not health thresholds, and the same cut points were reused unchanged on the later validation period.
 ### Data Visualization
 
