@@ -121,7 +121,6 @@ We re-scored the discovery rules on the later period using the same fixed cut po
 | RQ1: atmosphere | 18 | 5 (27.8%) | 2 |
 | RQ2: sensors | 129 | 94 (72.9%) | 89 |
 
-![Category prevalence shift](images/category_prevalence_shift.png)
 
 The mix of conditions changed a lot between periods. High NO₂ went from 34.0% of hours in discovery to 70.1% in validation under the same fixed cut points. For RH=Low → NO₂=High, confidence rose from 45.1% to about 77.7% while lift fell from 1.325 to about 1.108, because lift divides by how common the outcome already is. This is descriptive temporal consistency, not proof of prediction accuracy.
 
@@ -191,7 +190,6 @@ We recommend using Google Colab or a Jupyter Notebook environment. The following
 - `DATA3421_FinalProject.ipynb`: The primary notebook containing the full pipeline, from loading and cleaning through itemset mining, rule evaluation, validation, and sensitivity checks.
 - `DATA3421_Final_Report.pdf`: The written report with full methodology and discussion.
 - `DATA_3421_Final_Project_Presentation.pdf`: The slide deck presented in class.
-- `images/`: Figures used in this README.
 - `README.md`: This file.
 
 ## Software Setup
@@ -213,11 +211,6 @@ pip install pandas numpy matplotlib seaborn mlxtend jupyter
 
 The dataset is the UCI Air Quality dataset: https://archive.ics.uci.edu/dataset/360/air+quality. The raw CSV uses a semicolon separator and comma decimal marks, and `-200` marks a missing measurement.
 
-## Team
-
-- Andrew Stewart
-- Minahal Shahbaz
-- Nithyasri Paleti
 
 ## Citations
 
