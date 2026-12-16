@@ -24,12 +24,12 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 - **Type:** Tabular time-series data from the UCI Machine Learning Repository. The input is a semicolon-separated CSV of hourly readings from a multisensor device at road level in a polluted Italian city.
 - **Size:** 9,471 rows and 17 columns originally. After removing 114 completely empty rows and 2 empty columns, 9,357 hourly observations and 15 columns remained, covering March 10, 2004 to April 4, 2005.
 - **Attributes:** Reference measurements for CO, NOx, NO₂, benzene, and NMHC; five metal-oxide sensor responses (S1 to S5); and temperature (T), relative humidity (RH), and absolute humidity (AH). Date and time were combined into one timestamp.
-- **Outcomes:** High CO and high NO₂. "High" is a relative category (the top third of the discovery data), not a health threshold.
+- **Outcomes:** High CO and high NO₂. High is a relative category (the top third of the discovery data), not a health threshold.
 - **Instances (Split):** After cleaning, 6,941 complete observations were split chronologically, 70% discovery (4,858 hours, March 10 to December 21, 2004) and 30% later validation (2,083 hours, December 21, 2004 to April 4, 2005).
 
 ### Preprocessing / Data Clean Up
 
-- The dataset uses `-200` to mark missing values. We replaced it with `NaN`, which revealed 16,701 missing measurement cells.
+- The dataset uses -200 to mark missing values. We replaced it with `NaN`, which revealed 16,701 missing measurement cells.
 - The NMHC reference column was excluded because 90.23% of it was missing.
 - Missing values were not interpolated. The gaps were long (up to 173 hours for CO, NOx, and NO₂), so interpolation would have filled days with invented values. Instead, we used **complete-case analysis**, which kept 74.18% of the hourly records.
 - High pollution readings were kept rather than removed as outliers, since unusually high values matter for the research question.
@@ -42,7 +42,7 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 | Temperature (°C) | 16.8 | 24.0 |
 | Relative humidity (%) | 38.3 | 56.2 |
 | Absolute humidity | 0.9383 | 1.2722 |
-
+Each variable was split into thirds of the discovery data, so these cut points are the 33rd and 67th percentiles. For example, a CO reading below 1.4 mg/m³ is labeled CO=Low, 1.4 up to 2.5 is CO=Medium, and 2.5 or more is CO=High. These labels are relative to this dataset, not health thresholds, and the same cut points were reused unchanged on the later validation period.
 ### Data Visualization
 
 <img width="1389" height="590" alt="image" src="https://github.com/user-attachments/assets/c5b87f6e-139c-4d37-bad5-339603980211" />
@@ -63,7 +63,7 @@ Several pollutants and sensors are strongly correlated (CO and benzene about 0.9
 ### Input/Output
 
 - **Input:** Discretized hourly categories for temperature, humidity, and sensor responses (S1, S3, S4, S5).
-- **Output:** Directional association rules of the form `antecedent → CO=High` or `antecedent → NO₂=High`, each scored by support, confidence, and lift.
+- **Output:** Directional association rules of the form antecedent → CO=High or antecedent → NO₂=High, each scored by support, confidence, and lift.
 
 ### Methods
 
