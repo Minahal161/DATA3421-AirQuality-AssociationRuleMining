@@ -45,15 +45,16 @@ We mined frequent itemsets with both Apriori and FP-Growth (they found identical
 
 ### Data Visualization
 
-![Missingness heatmap](images/missingness_heatmap.png)
+<img width="1389" height="590" alt="image" src="https://github.com/user-attachments/assets/c5b87f6e-139c-4d37-bad5-339603980211" />
 
 Missing readings were not scattered randomly. They appear in long blocks that overlap across variables, which is why simple interpolation was a poor choice.
 
-![Hourly pollutant patterns](images/hourly_patterns.png)
+<img width="1189" height="788" alt="image" src="https://github.com/user-attachments/assets/dde9351b-4514-461c-bb2e-78a858e3d371" />
+
 
 CO, NOx, NO₂, and benzene all show a morning peak and a larger evening peak. These patterns fit daily changes in urban activity, but traffic or other causes cannot be established from this data alone.
 
-![Correlation matrix](images/correlation_matrix.png)
+<img width="1126" height="990" alt="image" src="https://github.com/user-attachments/assets/a5dca532-d611-428a-a295-75a98a7dfc58" />
 
 Several pollutants and sensors are strongly correlated (CO and benzene about 0.93, S2 and benzene about 0.98, CO and NOx about 0.80). S3 and NOx are negatively correlated (about −0.66), a reminder that a higher sensor response does not always mean a higher concentration of the gas in its label. The strong S2 and benzene link is why S2 was left out of the primary sensor rules.
 
