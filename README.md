@@ -1,11 +1,7 @@
 <img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/3fe5bb14-484b-47a2-a3cc-112ca9d52981" />
 
 # DATA3421-AirQuality-AssociationRuleMining
-This repository contains an overview of our methodology, findings, and results from an Air Quality analysis project. It includes project code, presentation slides, and the final report, exploring air pollution patterns using Apriori and FP-Growth association rule mining.
-
-## Association Rule Mining of Air Quality Data
-
-This project uses association rule mining (Apriori and FP-Growth) on the UCI Air Quality dataset to find combinations of weather conditions and chemical sensor responses that occur alongside high carbon monoxide (CO) and nitrogen dioxide (NO₂), and checks whether those patterns still hold in a later time period. Dataset: https://archive.ics.uci.edu/dataset/360/air+quality
+This repository contains an overview of our methodology, findings, and results from an Air Quality analysis project. It includes project code, presentation slides, and the final report, exploring air pollution patterns using Apriori and FP-Growth association rule mining. This project uses association rule mining (Apriori and FP-Growth) on the UCI Air Quality dataset to find combinations of weather conditions and chemical sensor responses that occur alongside high carbon monoxide (CO) and nitrogen dioxide (NO₂), and checks whether those patterns still hold in a later time period. Dataset: https://archive.ics.uci.edu/dataset/360/air+quality
 
 ## Overview
 
